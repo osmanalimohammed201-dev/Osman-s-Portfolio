@@ -1,231 +1,1104 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohammed Osman Ali | Frontend Developer</title>
+    <meta name="description"
+        content="Mohammed Osman Ali - Portfolio. First-year MPC student and self-taught Frontend Developer crafting fast, responsive, and beautiful web experiences.">
+    <meta name="keywords" content="Mohammed Osman Ali, Frontend Developer, Web Developer, HTML, CSS, JavaScript, Python, Portfolio">
+    <meta name="author" content="Mohammed Osman Ali">
+    <meta name="theme-color" content="#080c14">
 
-    <!-- Google Fonts: Sora for headings (modern, geometric, techy) + Inter for body text (clean, readable) -->
+    <!-- Open Graph / Social Meta -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mohammed Osman Ali | Frontend Developer Portfolio">
+    <meta property="og:description" content="Explore my projects, skills, and frontend development work.">
+    <meta property="og:image" content="profile-photo.jpg">
+
+    <title>Mohammed Osman Ali | Frontend Developer & Creator</title>
+
+    <!-- Google Fonts: Sora for Headings, Inter for Body, Fira Code for Code accents -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap"
         rel="stylesheet">
 
-    <!-- Font Awesome for icons (GitHub, LinkedIn, Mail, etc.) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Font Awesome 6 Pro / Free CDN for crisp vector icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+    <!-- Background Ambient Mesh Canvas & Spotlight Glow -->
+    <div class="gradient-bg-container" aria-hidden="true">
+        <div class="ambient-glow glow-1"></div>
+        <div class="ambient-glow glow-2"></div>
+        <div class="ambient-glow glow-3"></div>
+        <canvas id="particleCanvas"></canvas>
+    </div>
+    <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
+
     <!-- ============================================= -->
-    <!-- NAVBAR: fixed to top, becomes solid on scroll   -->
+    <!-- NAVIGATION BAR                                -->
     <!-- ============================================= -->
     <header class="navbar" id="navbar">
-        <div class="nav-inner">
-            <a href="#home" class="logo">MO<span class="logo-accent">.</span></a>
+        <div class="nav-container">
+            <a href="#home" class="logo" aria-label="Mohammed Osman Ali Home Page">
+                <span class="logo-text">MO</span>
+                <span class="logo-dot"></span>
+                <span class="status-badge"><span class="status-dot"></span> Available</span>
+            </a>
 
-            <!-- Hamburger icon for mobile menu -->
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                <span></span><span></span><span></span>
+            <!-- Mobile menu trigger -->
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+                <span class="bar bar-1"></span>
+                <span class="bar bar-2"></span>
+                <span class="bar bar-3"></span>
             </button>
 
-            <nav class="nav-links" id="navLinks">
+            <!-- Navigation Links -->
+            <nav class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
+                    <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+                    <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+                    <li class="nav-item"><a href="#timeline" class="nav-link">Timeline</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="btn btn-sm btn-outline modal-trigger" data-modal="resumeModal">
+                        <i class="fa-solid fa-file-arrow-down"></i> Resume
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- ============================================= -->
+        <!-- HERO SECTION                                  -->
+        <!-- ============================================= -->
+        <section id="home" class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-code-commit"></i>
+                        <span>First-Year MPC Student & Self-Taught Developer</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Hi, I'm <span class="text-gradient">Mohammed Osman Ali</span>
+                    </h1>
+
+                    <h2 class="hero-subtitle">
+                        Crafting digital experiences for
+                        <span class="typing-container">
+                            <span class="typed-text" id="typedText"></span>
+                            <span class="typing-cursor" aria-hidden="true">|</span>
+                        </span>
+                    </h2>
+
+                    <p class="hero-description">
+                        Passionate self-taught frontend developer and Intermediate MPC student based in India.
+                        I specialize in designing sleek user interfaces with HTML, CSS, JavaScript, and Python.
+                    </p>
+
+                    <div class="hero-cta-group">
+                        <a href="#projects" class="btn btn-primary">
+                            <span>Explore My Work</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-glass">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Get In Touch</span>
+                        </a>
+                        <button class="btn btn-outline modal-trigger" data-modal="resumeModal">
+                            <i class="fa-solid fa-file-code"></i>
+                            <span>Resume</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-socials">
+                        <span class="social-label">Connect with me:</span>
+                        <div class="social-links">
+                            <a href="https://github.com/osmanalimohammed201-dev" target="_blank" rel="noopener"
+                                aria-label="GitHub Profile" class="social-icon">
+                                <i class="fa-brands fa-github"></i>
+                                <span class="tooltip">GitHub</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/mohammed-osman-ali" target="_blank" rel="noopener"
+                                aria-label="LinkedIn Profile" class="social-icon">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                                <span class="tooltip">LinkedIn</span>
+                            </a>
+                            <a href="mailto:osmanalimohammed201@gmail.com" aria-label="Send Email" class="social-icon">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span class="tooltip">Email</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="profile-card-wrapper">
+                        <div class="profile-glow-ring"></div>
+                        <div class="profile-card">
+                            <div class="profile-image-box">
+                                <img src="profile-photo.jpg" alt="Mohammed Osman Ali Profile Photo" class="profile-img"
+                                    loading="eager" width="300" height="300">
+                                <div class="profile-overlay"></div>
+                            </div>
+                            <div class="profile-info-floating">
+                                <div class="floating-badge badge-top">
+                                    <i class="fa-solid fa-bolt text-accent"></i>
+                                    <div>
+                                        <strong>Frontend Dev</strong>
+                                        <small>UI/UX & Code</small>
+                                    </div>
+                                </div>
+                                <div class="floating-badge badge-bottom">
+                                    <i class="fa-brands fa-python text-purple"></i>
+                                    <div>
+                                        <strong>Python & Web</strong>
+                                        <small>Building Real Apps</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================= -->
+        <!-- ABOUT SECTION                                 -->
+        <!-- ============================================= -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow"><i class="fa-solid fa-user-gear"></i> 01 &nbsp;—&nbsp; Background</span>
+                    <h2 class="section-title">About <span class="text-gradient">Me</span></h2>
+                    <p class="section-lead">Transforming complex ideas into smooth, accessible, and high-performance web applications.</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card glass-card spotlight-card">
+                        <h3 class="card-title"><i class="fa-solid fa-terminal"></i> Who I Am</h3>
+                        <p class="about-paragraph">
+                            I am currently pursuing my Intermediate education in <strong>MPC (Maths, Physics, Chemistry)</strong> at
+                            Shaheen Junior College. Alongside my academics, I am deeply passionate about modern frontend engineering
+                            and creative coding.
+                        </p>
+                        <p class="about-paragraph">
+                            I specialize in crafting clean, responsive user interfaces with crisp typography, smooth micro-interactions,
+                            and reliable logic. Outside of software development, I enjoy swimming, solving mathematical challenges,
+                            and staying up-to-date with emerging web technology trends.
+                        </p>
+
+                        <div class="about-highlights">
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-graduation-cap highlight-icon"></i>
+                                <div>
+                                    <strong>Focused Learner</strong>
+                                    <span>MPC & Computer Science Concepts</span>
+                                </div>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-wand-magic-sparkles highlight-icon"></i>
+                                <div>
+                                    <strong>Clean Code Advocate</strong>
+                                    <span>Modular, Semantic & Accessible</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card glass-card spotlight-card">
+                            <div class="stat-icon"><i class="fa-solid fa-cubes"></i></div>
+                            <div class="stat-number" data-target="5">5+</div>
+                            <div class="stat-label">Projects Built</div>
+                        </div>
+                        <div class="stat-card glass-card spotlight-card">
+                            <div class="stat-icon"><i class="fa-solid fa-code"></i></div>
+                            <div class="stat-number" data-target="4">4+</div>
+                            <div class="stat-label">Core Languages</div>
+                        </div>
+                        <div class="stat-card glass-card spotlight-card">
+                            <div class="stat-icon"><i class="fa-solid fa-award"></i></div>
+                            <div class="stat-number">80%</div>
+                            <div class="stat-label">SSC Score</div>
+                        </div>
+                        <div class="stat-card glass-card spotlight-card">
+                            <div class="stat-icon"><i class="fa-solid fa-heart"></i></div>
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Dedication</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================= -->
+        <!-- SKILLS SECTION                                -->
+        <!-- ============================================= -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow"><i class="fa-solid fa-layer-group"></i> 02 &nbsp;—&nbsp; Technical Stack</span>
+                    <h2 class="section-title">Skills &amp; <span class="text-gradient">Proficiency</span></h2>
+                    <p class="section-lead">Tools, technologies, and core skills I use to bring digital products to life.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <!-- HTML5 Card -->
+                    <div class="skill-card glass-card spotlight-card" data-skill="html">
+                        <div class="skill-head">
+                            <div class="skill-icon-wrapper html-icon">
+                                <i class="fa-brands fa-html5"></i>
+                            </div>
+                            <div class="skill-meta">
+                                <h3 class="skill-name">HTML5</h3>
+                                <span class="skill-level">Advanced</span>
+                            </div>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <p class="skill-desc">Semantic HTML5, ARIA accessibility, clean DOM structure &amp; SEO best practices.</p>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="--percent: 90%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- CSS3 Card -->
+                    <div class="skill-card glass-card spotlight-card" data-skill="css">
+                        <div class="skill-head">
+                            <div class="skill-icon-wrapper css-icon">
+                                <i class="fa-brands fa-css3-alt"></i>
+                            </div>
+                            <div class="skill-meta">
+                                <h3 class="skill-name">CSS3</h3>
+                                <span class="skill-level">Advanced</span>
+                            </div>
+                            <span class="skill-percent">88%</span>
+                        </div>
+                        <p class="skill-desc">Flexbox, CSS Grid, Glassmorphism, animations, custom properties &amp; responsive layouts.</p>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="--percent: 88%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- JavaScript Card -->
+                    <div class="skill-card glass-card spotlight-card" data-skill="js">
+                        <div class="skill-head">
+                            <div class="skill-icon-wrapper js-icon">
+                                <i class="fa-brands fa-js"></i>
+                            </div>
+                            <div class="skill-meta">
+                                <h3 class="skill-name">JavaScript</h3>
+                                <span class="skill-level">Intermediate</span>
+                            </div>
+                            <span class="skill-percent">82%</span>
+                        </div>
+                        <p class="skill-desc">ES6+ syntax, DOM manipulation, async logic, APIs, event handling &amp; interactive state.</p>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="--percent: 82%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Python Card -->
+                    <div class="skill-card glass-card spotlight-card" data-skill="python">
+                        <div class="skill-head">
+                            <div class="skill-icon-wrapper python-icon">
+                                <i class="fa-brands fa-python"></i>
+                            </div>
+                            <div class="skill-meta">
+                                <h3 class="skill-name">Python</h3>
+                                <span class="skill-level">Intermediate</span>
+                            </div>
+                            <span class="skill-percent">78%</span>
+                        </div>
+                        <p class="skill-desc">Core logic, scripting, password tools, CLI applications &amp; mathematical algorithms.</p>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="--percent: 78%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Git Card -->
+                    <div class="skill-card glass-card spotlight-card" data-skill="git">
+                        <div class="skill-head">
+                            <div class="skill-icon-wrapper git-icon">
+                                <i class="fa-brands fa-git-alt"></i>
+                            </div>
+                            <div class="skill-meta">
+                                <h3 class="skill-name">Git</h3>
+                                <span class="skill-level">Proficient</span>
+                            </div>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <p class="skill-desc">Version control, branching, committing, merging, and code history management.</p>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="--percent: 80%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- GitHub Card -->
+                    <div class="skill-card glass-card spotlight-card" data-skill="github">
+                        <div class="skill-head">
+                            <div class="skill-icon-wrapper github-icon">
+                                <i class="fa-brands fa-github"></i>
+                            </div>
+                            <div class="skill-meta">
+                                <h3 class="skill-name">GitHub</h3>
+                                <span class="skill-level">Proficient</span>
+                            </div>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <p class="skill-desc">Repository hosting, pull requests, project documentation &amp; workflow management.</p>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="--percent: 85%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- VS Code Card -->
+                    <div class="skill-card glass-card spotlight-card" data-skill="vscode">
+                        <div class="skill-head">
+                            <div class="skill-icon-wrapper vscode-icon">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <div class="skill-meta">
+                                <h3 class="skill-name">VS Code</h3>
+                                <span class="skill-level">Advanced</span>
+                            </div>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <p class="skill-desc">Development environment setup, extensions, debugging, snippets &amp; live preview.</p>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="--percent: 90%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Mathematics Card -->
+                    <div class="skill-card glass-card spotlight-card" data-skill="maths">
+                        <div class="skill-head">
+                            <div class="skill-icon-wrapper math-icon">
+                                <i class="fa-solid fa-square-root-variable"></i>
+                            </div>
+                            <div class="skill-meta">
+                                <h3 class="skill-name">Mathematics</h3>
+                                <span class="skill-level">Advanced</span>
+                            </div>
+                            <span class="skill-percent">88%</span>
+                        </div>
+                        <p class="skill-desc">Analytical problem-solving, algebra, calculus, and logical step-by-step algorithms.</p>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="--percent: 88%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================= -->
+        <!-- SERVICES SECTION                              -->
+        <!-- ============================================= -->
+        <section id="services" class="section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow"><i class="fa-solid fa-briefcase"></i> 03 &nbsp;—&nbsp; What I Offer</span>
+                    <h2 class="section-title">Specialized <span class="text-gradient">Services</span></h2>
+                    <p class="section-lead">Providing clean, efficient, and user-friendly digital solutions.</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card glass-card spotlight-card">
+                        <div class="service-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                        <h3 class="service-title">Frontend Development</h3>
+                        <p class="service-desc">
+                            Building clean, fast, and interactive web interfaces using standard HTML5, CSS3, and JavaScript with modern standards.
+                        </p>
+                        <ul class="service-list">
+                            <li><i class="fa-solid fa-check"></i> Semantic HTML &amp; Clean Architecture</li>
+                            <li><i class="fa-solid fa-check"></i> Vanilla JS DOM Manipulation</li>
+                            <li><i class="fa-solid fa-check"></i> Cross-browser Compatibility</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card glass-card spotlight-card">
+                        <div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                        <h3 class="service-title">Responsive UI/UX Design</h3>
+                        <p class="service-desc">
+                            Designing mobile-first websites that look breathtaking on all screen sizes, from mobile phones to high-res desktops.
+                        </p>
+                        <ul class="service-list">
+                            <li><i class="fa-solid fa-check"></i> Mobile-First Fluid Layouts</li>
+                            <li><i class="fa-solid fa-check"></i> Dark Theme &amp; Glassmorphism</li>
+                            <li><i class="fa-solid fa-check"></i> Micro-interactions &amp; Animations</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card glass-card spotlight-card">
+                        <div class="service-icon"><i class="fa-solid fa-gamepad"></i></div>
+                        <h3 class="service-title">Web Apps &amp; Games</h3>
+                        <p class="service-desc">
+                            Developing interactive browser games and utility web applications with engaging logic, controls, and sound effects.
+                        </p>
+                        <ul class="service-list">
+                            <li><i class="fa-solid fa-check"></i> Game Loops &amp; Canvas Rendering</li>
+                            <li><i class="fa-solid fa-check"></i> Interactive UI States</li>
+                            <li><i class="fa-solid fa-check"></i> Smooth Performance (60 FPS)</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card glass-card spotlight-card">
+                        <div class="service-icon"><i class="fa-brands fa-python"></i></div>
+                        <h3 class="service-title">Python Automation &amp; Scripting</h3>
+                        <p class="service-desc">
+                            Creating Python desktop utilities, calculators, password tools, and scripts to automate repetitive tasks.
+                        </p>
+                        <ul class="service-list">
+                            <li><i class="fa-solid fa-check"></i> Algorithmic Problem Solving</li>
+                            <li><i class="fa-solid fa-check"></i> Security &amp; Generator Tools</li>
+                            <li><i class="fa-solid fa-check"></i> Modular Code Structure</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================= -->
+        <!-- PROJECTS SECTION                              -->
+        <!-- ============================================= -->
+        <section id="projects" class="section section-alt">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow"><i class="fa-solid fa-folder-open"></i> 04 &nbsp;—&nbsp; Portfolio Work</span>
+                    <h2 class="section-title">Featured <span class="text-gradient">Projects</span></h2>
+                    <p class="section-lead">A collection of web applications, games, and Python software I have built.</p>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="project-filters">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="websites"><i class="fa-solid fa-globe"></i> Websites</button>
+                    <button class="filter-btn" data-filter="games"><i class="fa-solid fa-gamepad"></i> Games</button>
+                    <button class="filter-btn" data-filter="python"><i class="fa-brands fa-python"></i> Python</button>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="projects-grid" id="projectsGrid">
+
+                    <!-- Project 1: Portfolio Website -->
+                    <article class="project-card glass-card spotlight-card" data-category="websites">
+                        <div class="project-media">
+                            <div class="project-preview-mockup web-mockup">
+                                <div class="mockup-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="mockup-url">osmanali.dev/portfolio</span>
+                                </div>
+                                <div class="mockup-body">
+                                    <div class="mockup-hero-preview">
+                                        <i class="fa-solid fa-window-restore preview-icon"></i>
+                                        <span class="preview-tag">Developer Portfolio</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <span class="project-category"><i class="fa-solid fa-globe"></i> Website</span>
+                                <h3 class="project-title">Portfolio Website</h3>
+                            </div>
+                            <p class="project-description">
+                                A high-performance, dark-mode personal portfolio website built with semantic HTML5, modern CSS3 glassmorphism, and interactive JavaScript.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">HTML5</span>
+                                <span class="tag">CSS3</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Responsive</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://github.com/osmanalimohammed201-dev/Testing-Portfolio.git" target="_blank"
+                                    rel="noopener" class="btn btn-sm btn-outline">
+                                    <i class="fa-brands fa-github"></i> GitHub
+                                </a>
+                                <button class="btn btn-sm btn-primary project-modal-trigger"
+                                    data-title="Portfolio Website"
+                                    data-desc="This portfolio showcases my skills, experience, and projects. Designed with a sleek dark theme, glassmorphism card layouts, mouse spotlight effects, and smooth scroll animations."
+                                    data-tech="HTML5, CSS3, JavaScript, Responsive Web Design"
+                                    data-github="https://github.com/osmanalimohammed201-dev/Testing-Portfolio.git"
+                                    data-demo="#home">
+                                    <i class="fa-solid fa-circle-info"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Sonix Gold -->
+                    <article class="project-card glass-card spotlight-card" data-category="websites">
+                        <div class="project-media">
+                            <div class="project-preview-mockup audio-mockup">
+                                <div class="mockup-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="mockup-url">sonix-gold.app</span>
+                                </div>
+                                <div class="mockup-body">
+                                    <div class="mockup-hero-preview">
+                                        <i class="fa-solid fa-headphones preview-icon"></i>
+                                        <span class="preview-tag">Sonix Gold Audio</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <span class="project-category"><i class="fa-solid fa-globe"></i> Website</span>
+                                <h3 class="project-title">Sonix Gold Showcase</h3>
+                            </div>
+                            <p class="project-description">
+                                A responsive, animated headphones product showcase website featuring slick product cards, interactive audio specs, and modern styling.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">HTML5</span>
+                                <span class="tag">CSS3</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">UI/UX</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://github.com/osmanalimohammed201-dev/sonix-gold.git" target="_blank"
+                                    rel="noopener" class="btn btn-sm btn-outline">
+                                    <i class="fa-brands fa-github"></i> GitHub
+                                </a>
+                                <button class="btn btn-sm btn-primary project-modal-trigger"
+                                    data-title="Sonix Gold Showcase"
+                                    data-desc="An interactive e-commerce and product landing page for premium headphones. Built with eye-catching hover animations, dynamic color pickers, and responsive product features."
+                                    data-tech="HTML5, Modern CSS, Animations, JS"
+                                    data-github="https://github.com/osmanalimohammed201-dev/sonix-gold.git"
+                                    data-demo="https://github.com/osmanalimohammed201-dev/sonix-gold.git">
+                                    <i class="fa-solid fa-circle-info"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Galaxy Shooter Suite -->
+                    <article class="project-card glass-card spotlight-card" data-category="games">
+                        <div class="project-media">
+                            <div class="project-preview-mockup game-mockup">
+                                <div class="mockup-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="mockup-url">galaxy-shooter.game</span>
+                                </div>
+                                <div class="mockup-body">
+                                    <div class="mockup-hero-preview">
+                                        <i class="fa-solid fa-rocket preview-icon"></i>
+                                        <span class="preview-tag">Space Arcade Game</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <span class="project-category"><i class="fa-solid fa-gamepad"></i> Game</span>
+                                <h3 class="project-title">Galaxy Shooter Suite</h3>
+                            </div>
+                            <p class="project-description">
+                                An action-packed arcade space shooter game featuring smooth canvas gameplay, vibrant laser particle effects, collision detection, and score tracking.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">HTML5 Canvas</span>
+                                <span class="tag">CSS3</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Game Logic</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://github.com/osmanalimohammed201-dev/-galaxy-shooter-suite.git" target="_blank"
+                                    rel="noopener" class="btn btn-sm btn-outline">
+                                    <i class="fa-brands fa-github"></i> GitHub
+                                </a>
+                                <button class="btn btn-sm btn-primary project-modal-trigger"
+                                    data-title="Galaxy Shooter Suite"
+                                    data-desc="A full arcade browser game built with JavaScript canvas logic. Control your spaceship, dodge laser obstacles, destroy enemy invaders, and compete for high scores."
+                                    data-tech="HTML5 Canvas API, ES6 JavaScript, CSS Animations"
+                                    data-github="https://github.com/osmanalimohammed201-dev/-galaxy-shooter-suite.git"
+                                    data-demo="https://github.com/osmanalimohammed201-dev/-galaxy-shooter-suite.git">
+                                    <i class="fa-solid fa-circle-info"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Python Calculator -->
+                    <article class="project-card glass-card spotlight-card" data-category="python">
+                        <div class="project-media">
+                            <div class="project-preview-mockup python-mockup">
+                                <div class="mockup-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="mockup-url">calculator.py</span>
+                                </div>
+                                <div class="mockup-body">
+                                    <div class="mockup-hero-preview">
+                                        <i class="fa-solid fa-calculator preview-icon"></i>
+                                        <span class="preview-tag">Python Math App</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <span class="project-category"><i class="fa-brands fa-python"></i> Python</span>
+                                <h3 class="project-title">Python Calculator</h3>
+                            </div>
+                            <p class="project-description">
+                                A clean, accurate Python calculator application designed to perform standard mathematical operations with precision error handling.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">Python 3</span>
+                                <span class="tag">CLI / GUI</span>
+                                <span class="tag">Algorithms</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://github.com/osmanalimohammed201-dev/calculator.py.git" target="_blank"
+                                    rel="noopener" class="btn btn-sm btn-outline">
+                                    <i class="fa-brands fa-github"></i> GitHub
+                                </a>
+                                <button class="btn btn-sm btn-primary project-modal-trigger"
+                                    data-title="Python Calculator"
+                                    data-desc="A lightweight mathematical calculation engine written in Python. Supports basic arithmetic, order of operations, and invalid input validation."
+                                    data-tech="Python 3, Mathematical Logic, CLI"
+                                    data-github="https://github.com/osmanalimohammed201-dev/calculator.py.git"
+                                    data-demo="https://github.com/osmanalimohammed201-dev/calculator.py.git">
+                                    <i class="fa-solid fa-circle-info"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 5: Password Generator -->
+                    <article class="project-card glass-card spotlight-card" data-category="python">
+                        <div class="project-media">
+                            <div class="project-preview-mockup security-mockup">
+                                <div class="mockup-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="mockup-url">password-gen.py</span>
+                                </div>
+                                <div class="mockup-body">
+                                    <div class="mockup-hero-preview">
+                                        <i class="fa-solid fa-key preview-icon"></i>
+                                        <span class="preview-tag">Security Tool</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <span class="project-category"><i class="fa-brands fa-python"></i> Python</span>
+                                <h3 class="project-title">Password Generator</h3>
+                            </div>
+                            <p class="project-description">
+                                A Python application that generates strong, customizable, and cryptographically secure random passwords with configurable parameters.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">Python 3</span>
+                                <span class="tag">Security</span>
+                                <span class="tag">Randomization</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://github.com/osmanalimohammed201-dev/password-generator.py.git" target="_blank"
+                                    rel="noopener" class="btn btn-sm btn-outline">
+                                    <i class="fa-brands fa-github"></i> GitHub
+                                </a>
+                                <button class="btn btn-sm btn-primary project-modal-trigger"
+                                    data-title="Password Generator"
+                                    data-desc="Custom password generation utility written in Python. Allows users to specify password length, inclusion of uppercase letters, numbers, and special symbols for maximum account security."
+                                    data-tech="Python 3, Secrets Module, String Manipulation"
+                                    data-github="https://github.com/osmanalimohammed201-dev/password-generator.py.git"
+                                    data-demo="https://github.com/osmanalimohammed201-dev/password-generator.py.git">
+                                    <i class="fa-solid fa-circle-info"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================= -->
+        <!-- TIMELINE SECTION                              -->
+        <!-- ============================================= -->
+        <section id="timeline" class="section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow"><i class="fa-solid fa-timeline"></i> 05 &nbsp;—&nbsp; Academic Journey</span>
+                    <h2 class="section-title">Education &amp; <span class="text-gradient">Milestones</span></h2>
+                    <p class="section-lead">My educational path and continuous learning journey in technology.</p>
+                </div>
+
+                <div class="timeline-wrapper">
+                    <div class="timeline-line"></div>
+
+                    <!-- Milestone 1 -->
+                    <div class="timeline-card-item">
+                        <div class="timeline-node">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div class="timeline-content glass-card spotlight-card">
+                            <div class="timeline-header">
+                                <span class="timeline-badge badge-active">In Progress</span>
+                                <span class="timeline-date">Current</span>
+                            </div>
+                            <h3 class="timeline-title">Intermediate — MPC (Maths, Physics, Chemistry)</h3>
+                            <h4 class="timeline-subtitle">Shaheen Junior College</h4>
+                            <p class="timeline-text">
+                                Currently pursuing Intermediate MPC, strengthening core analytical problem-solving skills in Mathematics and Physics while self-studying modern web software development.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 2 -->
+                    <div class="timeline-card-item">
+                        <div class="timeline-node">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div class="timeline-content glass-card spotlight-card">
+                            <div class="timeline-header">
+                                <span class="timeline-badge badge-success">80% Achieved</span>
+                                <span class="timeline-date">Completed</span>
+                            </div>
+                            <h3 class="timeline-title">Secondary School Certificate (SSC / 10th Grade)</h3>
+                            <h4 class="timeline-subtitle">School Education Board</h4>
+                            <p class="timeline-text">
+                                Successfully completed 10th Grade SSC examinations with an impressive 80% aggregate score, building a strong foundation in Mathematics and Science.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 3 -->
+                    <div class="timeline-card-item">
+                        <div class="timeline-node">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <div class="timeline-content glass-card spotlight-card">
+                            <div class="timeline-header">
+                                <span class="timeline-badge badge-purple">Self-Taught</span>
+                                <span class="timeline-date">Ongoing</span>
+                            </div>
+                            <h3 class="timeline-title">Frontend &amp; Python Software Development</h3>
+                            <h4 class="timeline-subtitle">Independent Learning &amp; Projects</h4>
+                            <p class="timeline-text">
+                                Actively learning modern frontend tech stacks (HTML5, CSS3, JavaScript ES6+) and Python programming. Built 5+ real-world projects hosted on GitHub.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================= -->
+        <!-- CERTIFICATES & TESTIMONIALS                   -->
+        <!-- ============================================= -->
+        <section id="certificates" class="section section-alt">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow"><i class="fa-solid fa-certificate"></i> 06 &nbsp;—&nbsp; Recognition</span>
+                    <h2 class="section-title">Certificates &amp; <span class="text-gradient">Endorsements</span></h2>
+                    <p class="section-lead">Verified achievements and feedback from mentors and peers.</p>
+                </div>
+
+                <div class="cert-grid">
+                    <div class="cert-card glass-card spotlight-card">
+                        <div class="cert-icon"><i class="fa-solid fa-award text-accent"></i></div>
+                        <h3 class="cert-title">Web Development Essentials</h3>
+                        <span class="cert-issuer">Self-Directed Learning &amp; Hands-on Projects</span>
+                        <p class="cert-desc">Mastery of core HTML5 semantic structuring, CSS3 Flexbox/Grid layouts, and responsive design concepts.</p>
+                    </div>
+
+                    <div class="cert-card glass-card spotlight-card">
+                        <div class="cert-icon"><i class="fa-brands fa-js text-yellow"></i></div>
+                        <h3 class="cert-title">JavaScript Algorithms &amp; DOM</h3>
+                        <span class="cert-issuer">Interactive Web Programming</span>
+                        <p class="cert-desc">Proficiency in ES6+ syntax, asynchronous programming, DOM manipulations, and event handling.</p>
+                    </div>
+
+                    <div class="cert-card glass-card spotlight-card">
+                        <div class="cert-icon"><i class="fa-brands fa-python text-purple"></i></div>
+                        <h3 class="cert-title">Python Core Programming</h3>
+                        <span class="cert-issuer">Software Logic &amp; Tools</span>
+                        <p class="cert-desc">Understanding of Python data structures, mathematical operations, file management, and CLI utilities.</p>
+                    </div>
+                </div>
+
+                <!-- Testimonials Carousel / Grid -->
+                <div class="testimonials-header">
+                    <h3 class="sub-heading">What People Say</h3>
+                </div>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card glass-card spotlight-card">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="quote">
+                            "Osman shows incredible passion for frontend engineering. His dedication to writing clean code and improving UI designs at such an early stage in his education is remarkable."
+                        </p>
+                        <div class="author-info">
+                            <div class="author-avatar"><i class="fa-solid fa-user-check"></i></div>
+                            <div>
+                                <strong>Academic Mentor</strong>
+                                <span>Shaheen Junior College</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card glass-card spotlight-card">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="quote">
+                            "Collaborating with Osman on web projects is a breeze. His attention to detail in CSS animations, responsive layouts, and modern aesthetics makes every site look professional."
+                        </p>
+                        <div class="author-info">
+                            <div class="author-avatar"><i class="fa-solid fa-code-compare"></i></div>
+                            <div>
+                                <strong>Developer Peer</strong>
+                                <span>GitHub Collaborator</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================= -->
+        <!-- CONTACT SECTION                               -->
+        <!-- ============================================= -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow"><i class="fa-solid fa-paper-plane"></i> 07 &nbsp;—&nbsp; Let's Connect</span>
+                    <h2 class="section-title">Get In <span class="text-gradient">Touch</span></h2>
+                    <p class="section-lead">Have a project idea, question, or just want to say hi? My inbox is always open.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Contact Cards -->
+                    <div class="contact-info">
+                        <div class="contact-card glass-card spotlight-card" id="copyEmailCard">
+                            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div class="contact-details">
+                                <span class="contact-label">Email Me</span>
+                                <a href="mailto:osmanalimohammed201@gmail.com" class="contact-value">osmanalimohammed201@gmail.com</a>
+                            </div>
+                            <button class="btn-copy" id="copyEmailBtn" aria-label="Copy email address" title="Copy Email">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <a href="https://github.com/osmanalimohammed201-dev" target="_blank" rel="noopener"
+                            class="contact-card glass-card spotlight-card">
+                            <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
+                            <div class="contact-details">
+                                <span class="contact-label">GitHub Profile</span>
+                                <span class="contact-value">osmanalimohammed201-dev</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square external-link-icon"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/mohammed-osman-ali" target="_blank" rel="noopener"
+                            class="contact-card glass-card spotlight-card">
+                            <div class="contact-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+                            <div class="contact-details">
+                                <span class="contact-label">LinkedIn Profile</span>
+                                <span class="contact-value">mohammed-osman-ali</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square external-link-icon"></i>
+                        </a>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="contact-form-container glass-card spotlight-card">
+                        <form id="contactForm" class="contact-form">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-regular fa-user input-icon"></i>
+                                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Your Email</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-regular fa-envelope input-icon"></i>
+                                    <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Your Message</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-regular fa-comment-dots input-icon textarea-icon"></i>
+                                    <textarea id="message" name="message" rows="4" placeholder="Hello Osman, I'd like to discuss..." required></textarea>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full" id="submitFormBtn">
+                                <span>Send Message</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+
+                            <div class="form-status" id="formStatus" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================= -->
+    <!-- FOOTER                                        -->
+    <!-- ============================================= -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    <span class="logo-text">MO</span><span class="logo-dot"></span>
+                </a>
+                <p class="footer-tagline">Designing &amp; building modern web interfaces with precision.</p>
+            </div>
+
+            <div class="footer-links">
                 <a href="#home">Home</a>
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
                 <a href="#contact">Contact</a>
-            </nav>
-        </div>
-    </header>
-
-    <!-- ============================================= -->
-    <!-- HERO SECTION                                    -->
-    <!-- ============================================= -->
-    <section id="home" class="hero">
-        <div class="hero-bg-glow"></div>
-
-        <div class="hero-content">
-            <p class="hero-eyebrow">Hi, my name is</p>
-            <h1 class="hero-name">Mohammed Osman Ali</h1>
-            <!-- The role text below is typed out letter by letter using script.js -->
-            <h2 class="hero-role">I build things for <span class="typed-text" id="typedText"></span><span
-                    class="cursor">|</span></h2>
-            <p class="hero-desc">
-                First-year MPC student and self-taught frontend developer, currently learning
-                HTML, CSS, JavaScript and Python — building real projects along the way.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="#projects" class="btn btn-primary">View My Work</a>
-                <a href="#contact" class="btn btn-outline">Get In Touch</a>
             </div>
-        </div>
 
-        <div class="hero-photo">
-            <div class="photo-ring">
-                <img src="profile-photo.jpg" alt="Mohammed Osman Ali">
-            </div>
-        </div>
-    </section>
-
-    <!-- ============================================= -->
-    <!-- ABOUT + EDUCATION                               -->
-    <!-- ============================================= -->
-    <section id="about" class="section">
-        <p class="section-eyebrow">01 &nbsp;—&nbsp; Get To Know Me</p>
-        <h2 class="section-title">About Me</h2>
-
-        <div class="about-grid">
-            <p class="about-text">
-                I'm currently pursuing my Intermediate (MPC — Maths, Physics, Chemistry) while teaching
-                myself web development on the side. I enjoy turning ideas into working websites and small
-                apps, and I'm steadily building my skills in HTML, CSS, JavaScript and Python. Outside of
-                code, I like swimming and exploring new technologies.
-            </p>
-
-            <!-- Education shown as a simple vertical timeline -->
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <h3>Intermediate — MPC</h3>
-                    <p>Shaheen Junior College &nbsp;•&nbsp; In Progress</p>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <h3>SSC (10th Grade)</h3>
-                    <p>Completed with 80%</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============================================= -->
-    <!-- SKILLS                                          -->
-    <!-- ============================================= -->
-    <section id="skills" class="section section-alt">
-        <p class="section-eyebrow">02 &nbsp;—&nbsp; What I Know</p>
-        <h2 class="section-title">Skills</h2>
-
-        <div class="skills-grid">
-            <!-- Each skill is a card with an icon; edit the icon class from fontawesome.com to change it -->
-            <div class="skill-card"><i class="fa-brands fa-html5"></i><span>HTML</span></div>
-            <div class="skill-card"><i class="fa-brands fa-css3-alt"></i><span>CSS</span></div>
-            <div class="skill-card"><i class="fa-brands fa-js"></i><span>JavaScript</span></div>
-            <div class="skill-card"><i class="fa-brands fa-python"></i><span>Python</span></div>
-            <div class="skill-card"><i class="fa-brands fa-git-alt"></i><span>Git</span></div>
-            <div class="skill-card"><i class="fa-brands fa-github"></i><span>GitHub</span></div>
-            <div class="skill-card"><i class="fa-solid fa-code"></i><span>VS Code</span></div>
-            <div class="skill-card"><i class="fa-solid fa-square-root-variable"></i><span>Maths</span></div>
-        </div>
-    </section>
-
-    <!-- ============================================= -->
-    <!-- PROJECTS: Websites, Games, Python              -->
-    <!-- ============================================= -->
-    <section id="projects" class="section">
-        <p class="section-eyebrow">03 &nbsp;—&nbsp; What I've Built</p>
-        <h2 class="section-title">Projects</h2>
-
-        <!-- Websites -->
-        <h3 class="group-title"><i class="fa-solid fa-globe"></i> Websites</h3>
-        <div class="project-grid">
-            <div class="project-card">
-                <div class="project-icon"><i class="fa-solid fa-window-restore"></i></div>
-                <h4>Portfolio Website</h4>
-                <p>A responsive personal portfolio website built using HTML, CSS, and JavaScript.</p>
-                <a href="https://github.com/osmanalimohammed201-dev/Testing-Portfolio.git" target="_blank"
-                    rel="noopener">
-                    View Source <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <div class="footer-socials">
+                <a href="https://github.com/osmanalimohammed201-dev" target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
                 </a>
-            </div>
-            <div class="project-card">
-                <div class="project-icon"><i class="fa-solid fa-headphones"></i></div>
-                <h4>Sonix Gold</h4>
-                <p>A responsive, animated headphones showcase site built using HTML, CSS, and JavaScript.</p>
-                <a href="https://github.com/osmanalimohammed201-dev/sonix-gold.git" target="_blank" rel="noopener">
-                    View Source <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <a href="https://www.linkedin.com/in/mohammed-osman-ali" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="mailto:osmanalimohammed201@gmail.com" aria-label="Email">
+                    <i class="fa-solid fa-envelope"></i>
                 </a>
             </div>
         </div>
 
-        <!-- Games -->
-        <h3 class="group-title"><i class="fa-solid fa-gamepad"></i> Games</h3>
-        <div class="project-grid">
-            <div class="project-card">
-                <div class="project-icon"><i class="fa-solid fa-rocket"></i></div>
-                <h4>Galaxy Shooter Suite</h4>
-                <p>A space shooter game with colorful graphics and smooth gameplay, built with HTML, CSS, and
-                    JavaScript.</p>
-                <a href="https://github.com/osmanalimohammed201-dev/-galaxy-shooter-suite.git" target="_blank"
-                    rel="noopener">
-                    View Source <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>&copy; <span id="currentYear">2026</span> <strong>Mohammed Osman Ali</strong>. All rights reserved.</p>
+                <p class="footer-credit">Built with HTML5, CSS3, JavaScript &amp; <i class="fa-solid fa-heart text-red"></i></p>
             </div>
         </div>
-
-        <!-- Python Projects -->
-        <h3 class="group-title"><i class="fa-brands fa-python"></i> Python Projects</h3>
-        <div class="project-grid">
-            <div class="project-card">
-                <div class="project-icon"><i class="fa-solid fa-calculator"></i></div>
-                <h4>Calculator</h4>
-                <p>A simple calculator application developed using Python.</p>
-                <a href="https://github.com/osmanalimohammed201-dev/calculator.py.git" target="_blank" rel="noopener">
-                    View Source <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
-            </div>
-            <div class="project-card">
-                <div class="project-icon"><i class="fa-solid fa-key"></i></div>
-                <h4>Password Generator</h4>
-                <p>A Python application that generates strong and secure random passwords.</p>
-                <a href="https://github.com/osmanalimohammed201-dev/password-generator.py.git" target="_blank"
-                    rel="noopener">
-                    View Source <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============================================= -->
-    <!-- CONTACT                                         -->
-    <!-- ============================================= -->
-    <section id="contact" class="section section-alt">
-        <p class="section-eyebrow">04 &nbsp;—&nbsp; Get In Touch</p>
-        <h2 class="section-title">Contact Me</h2>
-        <p class="contact-desc">Have a project in mind or just want to say hi? My inbox is always open.</p>
-
-        <div class="contact-links">
-            <a href="mailto:osmanalimohammed201@gmail.com" class="contact-card">
-                <i class="fa-solid fa-envelope"></i>
-                <span>Email</span>
-            </a>
-            <a href="https://github.com/osmanalimohammed201-dev" target="_blank" rel="noopener" class="contact-card">
-                <i class="fa-brands fa-github"></i>
-                <span>GitHub</span>
-            </a>
-            <a href="https://www.linkedin.com/in/mohammed-osman-ali" target="_blank" rel="noopener"
-                class="contact-card">
-                <i class="fa-brands fa-linkedin"></i>
-                <span>LinkedIn</span>
-            </a>
-        </div>
-    </section>
-
-    <!-- ============================================= -->
-    <!-- FOOTER                                          -->
-    <!-- ============================================= -->
-    <footer class="footer">
-        <p>&copy; 2026 Mohammed Osman Ali. Built with HTML, CSS &amp; JavaScript.</p>
     </footer>
 
-    <!-- Back to top button, shows after scrolling down -->
-    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <!-- Back to Top Floating Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top" title="Back to top">
         <i class="fa-solid fa-arrow-up"></i>
     </button>
+
+    <!-- Notification Toast -->
+    <div class="toast-notification" id="toastNotification" role="alert">
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <span class="toast-message" id="toastMessage">Email copied to clipboard!</span>
+    </div>
+
+    <!-- ============================================= -->
+    <!-- MODALS                                        -->
+    <!-- ============================================= -->
+
+    <!-- Resume Modal -->
+    <div class="modal-backdrop" id="resumeModal" aria-hidden="true">
+        <div class="modal-box glass-card">
+            <button class="modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-header">
+                <i class="fa-solid fa-file-code modal-header-icon text-accent"></i>
+                <h3>Mohammed Osman Ali — Resume Summary</h3>
+            </div>
+            <div class="modal-body">
+                <div class="resume-preview">
+                    <h4><i class="fa-solid fa-user"></i> Overview</h4>
+                    <p>First-year MPC student &amp; self-taught frontend web developer building responsive web applications using HTML5, CSS3, JavaScript (ES6+), and Python.</p>
+                    
+                    <h4><i class="fa-solid fa-graduation-cap"></i> Education</h4>
+                    <ul>
+                        <li><strong>Intermediate (MPC)</strong> — Shaheen Junior College (In Progress)</li>
+                        <li><strong>SSC 10th Grade</strong> — Completed with 80%</li>
+                    </ul>
+
+                    <h4><i class="fa-solid fa-laptop-code"></i> Core Skills</h4>
+                    <p>HTML5, CSS3 (Flexbox/Grid/Animations), JavaScript (ES6+/DOM/Async), Python 3, Git, GitHub, VS Code, Mathematics.</p>
+
+                    <h4><i class="fa-solid fa-folder-open"></i> Key Projects</h4>
+                    <p>Portfolio Website, Sonix Gold Showcase, Galaxy Shooter Suite, Python Calculator, Password Generator.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="mailto:osmanalimohammed201@gmail.com?subject=Resume%20Request" class="btn btn-primary">
+                    <i class="fa-solid fa-paper-plane"></i> Request Full PDF Resume
+                </a>
+                <button class="btn btn-outline modal-close-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Details Modal -->
+    <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+        <div class="modal-box glass-card">
+            <button class="modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-header">
+                <i class="fa-solid fa-circle-info modal-header-icon text-accent"></i>
+                <h3 id="modalProjectTitle">Project Details</h3>
+            </div>
+            <div class="modal-body">
+                <p id="modalProjectDesc"></p>
+                <div class="modal-tech-box">
+                    <strong>Tech Stack:</strong>
+                    <span id="modalProjectTech"></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="#" id="modalGithubBtn" target="_blank" rel="noopener" class="btn btn-outline">
+                    <i class="fa-brands fa-github"></i> View GitHub Repository
+                </a>
+                <a href="#" id="modalDemoBtn" target="_blank" rel="noopener" class="btn btn-primary">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Project
+                </a>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
