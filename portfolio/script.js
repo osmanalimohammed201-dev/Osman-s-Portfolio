@@ -344,15 +344,40 @@ function initContactForm() {
             submitBtn.innerHTML = `<span>Sending...</span> <i class="fa-solid fa-spinner fa-spin"></i>`;
             formStatus.textContent = "";
 
-            setTimeout(() => {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = `<span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>`;
-                formStatus.textContent = "Thank you! Your message has been sent successfully.";
-                formStatus.className = "form-status success";
-                contactForm.reset();
-
-                showToast("Message sent! I will respond shortly.");
-            }, 1200);
+            // Send form data to your email via FormSubmit AJAX API
+            fetch("https://formsubmit.co/ajax/osmanalimohammed201@gmail.com", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    message: message
+                })
+            })
+                .then(response => {
+                    if (response.ok) {
+                        return response.json();
+                    }
+                    throw new Error("Failed to send message.");
+                })
+                .then(data => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `<span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>`;
+                    formStatus.textContent = "Thank you! Your message has been sent successfully.";
+                    formStatus.className = "form-status success";
+                    contactForm.reset();
+                    showToast("Message sent! I will respond shortly.");
+                })
+                .catch(error => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `<span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>`;
+                    formStatus.textContent = "Oops! Something went wrong. Please try again later.";
+                    formStatus.className = "form-status error";
+                    showToast("Failed to send message.");
+                });
         });
     }
 }
