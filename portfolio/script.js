@@ -324,7 +324,7 @@ function initContactForm() {
         });
     }
 
-    // Contact Form Submit Handler
+    // Contact Form Submit Handler (Netlify Forms AJAX submission)
     if (contactForm) {
         contactForm.addEventListener("submit", (e) => {
             e.preventDefault();
@@ -344,15 +344,28 @@ function initContactForm() {
             submitBtn.innerHTML = `<span>Sending...</span> <i class="fa-solid fa-spinner fa-spin"></i>`;
             formStatus.textContent = "";
 
-            setTimeout(() => {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = `<span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>`;
-                formStatus.textContent = "Thank you! Your message has been sent successfully.";
-                formStatus.className = "form-status success";
-                contactForm.reset();
+            fetch("/", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams(new FormData(contactForm)).toString()
+            })
+                .then((response) => {
+                    if (!response.ok) throw new Error("Form submission failed");
 
-                showToast("Message sent! I will respond shortly.");
-            }, 1200);
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `<span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>`;
+                    formStatus.textContent = "Thank you! Your message has been sent successfully.";
+                    formStatus.className = "form-status success";
+                    contactForm.reset();
+
+                    showToast("Message sent! I will respond shortly.");
+                })
+                .catch(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `<span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>`;
+                    formStatus.textContent = "Something went wrong. Please email me directly instead.";
+                    formStatus.className = "form-status error";
+                });
         });
     }
 }
